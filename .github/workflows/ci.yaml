@@ -26,3 +26,6 @@ jobs:
 
       - name: Tests
         run: poetry run pytest -q
+
+      - name: Docker build
+        run: docker build -t llm-eval:ci .

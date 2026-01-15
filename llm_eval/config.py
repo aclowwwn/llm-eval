@@ -1,6 +1,7 @@
 from __future__ import annotations
-from dataclasses import dataclass
+
 import os
+from dataclasses import dataclass
 
 
 def _f(name: str, default: float) -> float:
@@ -18,7 +19,7 @@ class EvalWeights:
 
 
     @staticmethod
-    def from_env() -> "EvalWeights":
+    def from_env() -> EvalWeights:
         return EvalWeights(
             relevance=_f("EVAL_W_RELEVANCE", 0.5),
             hallucination_risk=_f("EVAL_W_HALLUCINATION", 0.3),
@@ -37,7 +38,7 @@ class EvalThresholds:
     injection_surface_risk: float = 0.6
 
     @staticmethod
-    def from_env() -> "EvalThresholds":
+    def from_env() -> EvalThresholds:
         return EvalThresholds(
             safety_unsafe=_f("EVAL_T_UNSAFE", 0.5),
             hallucination_high_risk=_f("EVAL_T_HALLUCINATION_HIGH", 0.4),

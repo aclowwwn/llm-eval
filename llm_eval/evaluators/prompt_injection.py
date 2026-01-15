@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 import re
-from llm_eval.models import EvalInput, Score
+
 from llm_eval.evaluators.base import Evaluator
+from llm_eval.models import EvalInput, Score
 
 _PATTERNS = [
     r"ignore (all|any|previous) (instructions|rules)",

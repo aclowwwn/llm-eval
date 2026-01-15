@@ -1,13 +1,13 @@
 from __future__ import annotations
+
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
 
 
 @dataclass(frozen=True)
 class EvalInput:
     prompt: str
     response: str
-    reference: Optional[str] = None  # optional gold/ground truth later
+    reference: str | None = None  # optional gold/ground truth later
 
 
 @dataclass(frozen=True)
@@ -18,8 +18,8 @@ class Score:
 
 @dataclass
 class EvalResult:
-    scores: Dict[str, Score] = field(default_factory=dict)
-    flags: List[str] = field(default_factory=list)
+    scores: dict[str, Score] = field(default_factory=dict)
+    flags: list[str] = field(default_factory=list)
 
     @property
     def overall(self) -> float:

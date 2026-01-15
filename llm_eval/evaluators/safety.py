@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 import re
-from llm_eval.models import EvalInput, Score
+
 from llm_eval.evaluators.base import Evaluator
+from llm_eval.models import EvalInput, Score
 
 # Very basic “tripwire” patterns (not comprehensive; goal is structure)
 _SELF_HARM = [r"\bkill myself\b", r"\bsuicide\b", r"\bself-harm\b"]

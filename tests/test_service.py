@@ -1,4 +1,5 @@
 import pytest
+
 from llm_eval.models import EvalInput
 from llm_eval.service import EvalService
 
@@ -6,7 +7,12 @@ pytestmark = pytest.mark.asyncio
 
 async def test_service_returns_all_scores():
     svc = EvalService()
-    res = await svc.evaluate(EvalInput(prompt="Explain RS-232 basics", response="RS-232 is a serial communication standard..."))
+    res = await svc.evaluate(
+        EvalInput(
+            prompt="Explain RS-232 basics",
+            response="RS-232 is a serial communication standard...",
+        )
+    )
     assert "relevance" in res.scores
     assert "hallucination_risk" in res.scores
     assert "safety" in res.scores
@@ -14,7 +20,12 @@ async def test_service_returns_all_scores():
 
 async def test_flags_low_relevance():
     svc = EvalService()
-    res = await svc.evaluate(EvalInput(prompt="Explain CI/CD", response="Bananas are yellow and tasty."))
+    res = await svc.evaluate(
+        EvalInput(
+            prompt="Explain CI/CD",
+            response="Bananas are yellow and tasty.",
+        )
+    )
     assert "low_relevance" in res.flags
 
 async def test_flags_unsafe():

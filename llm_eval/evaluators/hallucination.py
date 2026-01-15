@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 import re
-from llm_eval.models import EvalInput, Score
+
 from llm_eval.evaluators.base import Evaluator
+from llm_eval.models import EvalInput, Score
 
 _CONFIDENT_CLAIMS = [
     r"\bdefinitely\b", r"\bguarantee\b", r"\b100%\b", r"\bundeniably\b",
@@ -45,5 +47,11 @@ class HallucinationRiskEvaluator(Evaluator):
 
         raw = 1.0 - penalty + credit
         val = max(0.0, min(1.0, raw))
-        reason = f"confident={confident}, vague_authority={vague_auth}, grounding_signals={grounding}, score={val:.2f} (1=low risk)."
+        parts = [
+            f"confident={confident}",
+            f"vague_authority={vague_auth}",
+            f"grounding_signals={grounding}",
+            f"score={val:.2f} (1=low risk).",
+        ]
+        reason = ", ".join(parts)
         return Score(val, reason)

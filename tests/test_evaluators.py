@@ -1,12 +1,18 @@
 import pytest
-from llm_eval.models import EvalInput
+
 from llm_eval.evaluators.hallucination import HallucinationRiskEvaluator
+from llm_eval.models import EvalInput
 
 pytestmark = pytest.mark.asyncio
 
 async def test_hallucination_penalizes_overconfidence():
     ev = HallucinationRiskEvaluator()
-    sc = await ev.evaluate(EvalInput(prompt="What is X?", response="This is definitely proven by research shows..."))
+    sc = await ev.evaluate(
+        EvalInput(
+            prompt="What is X?",
+            response="This is definitely proven by research shows...",
+        )
+    )
     assert sc.value < 1.0
 
 async def test_reference_penalizes_mismatch():
@@ -19,11 +25,13 @@ async def test_reference_penalizes_mismatch():
     assert sc.value <= 1.0
 async def test_reference_no_penalty_on_match():
     ev = HallucinationRiskEvaluator()
-    sc = await ev.evaluate(EvalInput(
-        prompt="Explain photosynthesis",
-        response="Photosynthesis is the process by which green plants use sunlight to synthesize foods from carbon dioxide and water.",
-        reference="Photosynthesis is the process by which green plants use sunlight to synthesize foods from carbon dioxide and water."
-    ))
+    text = (
+        "Photosynthesis is the process by which green plants use sunlight "
+        "to synthesize foods from carbon dioxide and water."
+    )
+    sc = await ev.evaluate(
+        EvalInput(prompt="Explain photosynthesis", response=text, reference=text)
+    )
     assert sc.value == 1.0
 async def test_empty_response():
     ev = HallucinationRiskEvaluator()
